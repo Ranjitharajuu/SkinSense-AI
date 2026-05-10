@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SkinSense AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+    <div class="main-container">
+
+        <!-- LEFT PANEL -->
+        <div class="glass-card left-panel">
+
+            <div class="logo-section">
+
+                <h1>SkinSense AI</h1>
+
+                <p>
+                    AI-Powered Dermatology Analysis
+                </p>
+
+            </div>
+
+            <form action="/predict"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <div class="upload-box">
+
+                    <label for="image-upload">
+
+                        <div class="upload-content">
+
+                            <h3>Upload Skin Image</h3>
+
+                            <p>
+                                Drag & Drop or Click to Browse
+                            </p>
+
+                        </div>
+
+                    </label>
+
+                    <input type="file"
+                           id="image-upload"
+                           name="image"
+                           required>
+
+                </div>
+
+                <button type="submit">
+
+                    Analyze Condition
+
+                </button>
+
+            </form>
+
+            {% if image_path %}
+
+            <div class="image-preview">
+
+                <img src="{{ image_path }}"
+                     alt="Uploaded Image">
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="glass-card right-panel">
+
+            {% if prediction %}
+
+            <div class="result-section">
+
+                <h2>Prediction Analysis</h2>
+
+                <div class="cards-container">
+
+                    <!-- Prediction -->
+                    <div class="info-card blue">
+
+                        <h3>Disease</h3>
+
+                        <p>{{ prediction }}</p>
+
+                    </div>
+
+                    <!-- Confidence -->
+                    <div class="info-card purple">
+
+                        <h3>Confidence</h3>
+
+                        <p>{{ confidence }}%</p>
+
+                    </div>
+
+                    <!-- Severity -->
+                    <div class="info-card orange">
+
+                        <h3>Severity</h3>
+
+                        <p>{{ severity }}</p>
+
+                    </div>
+
+                </div>
+
+                <!-- Suggestion -->
+                <div class="suggestion-box">
+
+                    <h3>AI Medical Suggestion</h3>
+
+                    <p>{{ suggestion }}</p>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <div class="pulse-circle"></div>
+
+                <h2>AI Skin Analysis</h2>
+
+                <p>
+                    Upload a skin image to receive
+                    intelligent disease prediction,
+                    confidence score, severity analysis,
+                    and AI-powered medical guidance.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
